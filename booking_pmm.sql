@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 14, 2026 at 03:06 PM
+-- Generation Time: Dec 14, 2026 at 04:04 PM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.5.13
 
@@ -46,7 +46,9 @@ CREATE TABLE `booking` (
 
 INSERT INTO `booking` (`id_booking`, `kode_booking`, `id_konsumen`, `id_unit`, `id_user`, `nama_sales`, `nominal_booking`, `metode_bayar`, `catatan`, `created_at`) VALUES
 (1, 'BKG-20261214122935', 1, 25, NULL, 'Riski', 3000000.00, '', 'booking unit Montana', 1797247818),
-(3, 'BKG-20261214123943', 2, 3, NULL, 'Riski', 1000000.00, '', 'booking unit subsidi', 1797248424);
+(3, 'BKG-20261214123943', 2, 3, NULL, 'Riski', 1000000.00, '', 'booking unit subsidi', 1797248424),
+(4, 'BKG-20261214152534', 5, 27, 3, 'SALES MARKETING', 10000000.00, '', 'Booking unit subsidi', 1797258365),
+(5, 'BKG-20261214153338', 6, 26, 8, 'Maya', 2000000.00, 'KPR subsidi', 'Booking unit subidi', 1797258853);
 
 -- --------------------------------------------------------
 
@@ -70,7 +72,9 @@ CREATE TABLE `data_konsumen` (
 
 INSERT INTO `data_konsumen` (`id_konusmen`, `nik`, `nama_lengkap`, `no_hp`, `pekerjaan`, `alamat`, `created_at`) VALUES
 (1, '31470512470014', 'Dea Utami', '081278304628', 'karyawan swasta', 'Tangerang', 1797247762),
-(2, '31730412640001', 'Agus', '08214752012', 'Wiraswasta', 'Cisauk', 1797248370);
+(2, '31730412640001', 'Agus', '08214752012', 'Wiraswasta', 'Cisauk', 1797248370),
+(5, '317321405170001', 'Maya', '085743910427', 'Karyawan Swasta', 'Kembangan, Jakarta Barat', 1797258324),
+(6, '31470512500052', 'Maria', '0847152100214', 'Karyawan Swasta', 'Kebon Jeruk, Jakarta Barat', 1797258812);
 
 -- --------------------------------------------------------
 
@@ -93,15 +97,15 @@ CREATE TABLE `unit_rumah` (
 --
 
 INSERT INTO `unit_rumah` (`id_unit`, `cluster`, `blok_unit`, `tipe_unit`, `harga`, `status_unit`, `created_at`) VALUES
-(1, 'Beryl', 'A1/01', '27/60 (Subsidi)', 166000000.00, 'terjual', 2147483647),
+(1, 'Beryl', 'A1/01', '27/60 (Subsidi)', 166000000.00, 'Tersedia', 2147483647),
 (2, 'Beryl', 'A1/02', '27/60 (Subsidi)', 166000000.00, 'Tersedia', 2147483647),
 (3, 'Topaz', 'B2/10', '36/72 (Komersil)', 320000000.00, 'booked', 2147483647),
 (22, 'Onyx', 'A1/03', '27/60 (Subsidi)', 166000000.00, 'Tersedia', 2147483647),
 (23, 'Beryl', 'A2/05', '27/60 (Subsidi)', 166000000.00, 'Tersedia', 2147483647),
 (24, 'Montana', 'B2/15', '36/72 (Komersil)', 320000000.00, 'booked', 2147483647),
 (25, 'montana', 'D4/01', 'Komersil', 314700000.00, 'booked', 1797247709),
-(26, 'Beryl', 'B5/03', 'Subsidi', 314700000.00, 'Tersedia', 1797248206),
-(27, 'Beryl', 'A7/01', 'Subsidi', 166000000.00, 'Tersedia', 1797248287);
+(26, 'Beryl', 'B5/03', 'Subsidi', 314700000.00, 'booked', 1797248206),
+(27, 'Beryl', 'A7/01', 'Subsidi', 166000000.00, 'booked', 1797248287);
 
 -- --------------------------------------------------------
 
@@ -123,7 +127,9 @@ CREATE TABLE `user` (
 
 INSERT INTO `user` (`id_user`, `nama_lengkap`, `username`, `password`, `role`) VALUES
 (1, 'ADMIN PMM', 'ADMIN', 'ADMIN123', 'admin'),
-(3, 'SALES MARKETING', 'SALES', 'SALES123', 'sales');
+(3, 'SALES MARKETING', 'SALES', 'SALES123', 'sales'),
+(7, 'Riski', 'Riski', 'riski123', 'sales'),
+(8, 'Maya', 'maya', 'maya123', 'sales');
 
 --
 -- Indexes for dumped tables
@@ -168,13 +174,13 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `booking`
 --
 ALTER TABLE `booking`
-  MODIFY `id_booking` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_booking` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `data_konsumen`
 --
 ALTER TABLE `data_konsumen`
-  MODIFY `id_konusmen` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_konusmen` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `unit_rumah`
@@ -186,7 +192,7 @@ ALTER TABLE `unit_rumah`
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- Constraints for dumped tables
@@ -199,12 +205,6 @@ ALTER TABLE `booking`
   ADD CONSTRAINT `booking_ibfk_1` FOREIGN KEY (`id_konsumen`) REFERENCES `data_konsumen` (`id_konusmen`),
   ADD CONSTRAINT `booking_ibfk_2` FOREIGN KEY (`id_unit`) REFERENCES `unit_rumah` (`id_unit`),
   ADD CONSTRAINT `booking_ibfk_3` FOREIGN KEY (`id_user`) REFERENCES `user` (`id_user`);
-
---
--- Constraints for table `data_konsumen`
---
-ALTER TABLE `data_konsumen`
-  ADD CONSTRAINT `data_konsumen_ibfk_1` FOREIGN KEY (`id_konusmen`) REFERENCES `data_konsumen` (`id_konusmen`);
 
 --
 -- Constraints for table `unit_rumah`
